@@ -648,8 +648,17 @@ def sync_product_to_website_catalogue(
         # 2. Electricals & Lighting
         elif any(has_word(x) for x in ["led", "bulb", "bulbs", "tubelight", "batten", "lighting", "electrical", "torch", "holder", "socket", "switch"]):
             category = "electrical"
-        # 3. Disposables & Catering
-        elif (any(has_phrase(x) for x in ["buffet plate", "buffet plates", "leaf plate", "leaf plates", "paper cup", "paper cups", "biodegradable plate", "meal box", "tiffin box", "silver foil", "aluminium foil", "paper plate", "paper plates", "disposable bowl", "disposable bowls", "bagasse bowl", "bagasse bowls"]) or any(has_word(x) for x in ["disposable", "disposables", "bagasse", "compostable", "biodegradable", "bowl", "bowls", "straws", "cutlery"])) and not any(has_word(x) for x in ["necklace", "haram", "choker", "haar", "kundan", "jadau", "bridal"]):
+        # 3. Disposables & Catering (Checks substrings and keywords so plate sizes/packs/words never misroute)
+        elif (
+            any(k in text_lower for k in [
+                "disposable", "paper plate", "dinner plate", "buffet plate", "leaf plate", "silver plate", 
+                "bagasse", "biodegradable", "compostable", "use & throw", "use and throw", "paper cup", 
+                "meal box", "tiffin box", "silver foil", "aluminium foil", "foil container", "dona", 
+                "patravali", "paper bowl", "disposable bowl"
+            ])
+            or (any(has_word(x) for x in ["bowl", "bowls", "cup", "cups", "straw", "straws", "spoon", "spoons", "fork", "forks", "cutlery"]) and not any(has_word(x) for x in ["necklace", "haram", "choker", "haar", "kundan", "jadau", "bridal", "pooja", "thali", "brass"]))
+            or (has_word("plate") or has_word("plates")) and not any(has_word(x) for x in ["necklace", "haram", "choker", "haar", "kundan", "jadau", "bridal", "pooja", "thali", "brass", "silver carved", "lotus"])
+        ) and not any(has_word(x) for x in ["necklace", "haram", "choker", "haar", "kundan", "jadau", "bridal"]):
             category = "disposables"
         # 4. Sarees & Handloom
         elif any(has_phrase(x) for x in ["khadhi cotton", "khadi cotton", "pure saree", "silk saree"]) or any(has_word(x) for x in ["saree", "sarees", "sari"]):
