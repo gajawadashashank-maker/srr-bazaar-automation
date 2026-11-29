@@ -2052,7 +2052,7 @@
               🪙</div>
             <div>
               <div class="text-xs font-bold text-amber-950">SRR Gold Wallet</div>
-              <div class="text-[10px] text-amber-800">Cash Available: <strong id="walletBalanceDisplay">₹0</strong>
+              <div class="text-[10px] text-amber-800">Cash Available: <strong id="walletBalanceDisplay">₹0</strong> <span class="text-amber-900/80 text-[9px] font-medium">(Min. order ₹299)</span>
               </div>
             </div>
           </div>
@@ -2063,6 +2063,7 @@
             <span>Apply</span>
           </label>
         </div>
+        <div id="cartWalletNotice" class="hidden p-2 bg-amber-50/90 rounded-lg border border-amber-300 text-amber-950 text-[11px] font-semibold text-center leading-tight"></div>
 
         <!-- Referral Bonus Banner in Cart (if visited with ?ref=...) -->
         <div id="cartReferralNotice"
@@ -8056,7 +8057,7 @@
           if (title) title.textContent = `🎉 You Won ${win.name}!`;
 
           if (win.type === 'cash') {
-            if (desc) desc.textContent = `₹${win.amount} cash has been credited directly to your SRR Gold Wallet! Valid for 24 hours.`;
+            if (desc) desc.textContent = `₹${win.amount} cash has been credited directly to your SRR Gold Wallet! Valid for 24 hours on orders above ₹299.`;
           } else if (win.type === 'gift') {
             if (desc) desc.textContent = `A special ${win.giftName} will be packed completely FREE with your order from Armoor Hub!`;
           } else if (win.type === 'vip') {
@@ -8428,7 +8429,7 @@
         addWalletCash(currentSpinWin.amount); // Doubles
         localStorage.setItem('srr_festive_cash', doubledAmount.toString());
         const desc = document.getElementById('wheelResultDesc');
-        if (desc) desc.textContent = `₹${doubledAmount} cash (Doubled via 2 Friend Opens!) is active in your Gold Wallet for 24 hours.`;
+        if (desc) desc.textContent = `₹${doubledAmount} cash (Doubled via 2 Friend Opens!) is active in your Gold Wallet for 24 hours on orders above ₹299.`;
         localStorage.setItem('srr_last_prize_name', `₹${doubledAmount} (Doubled) Cash`);
         initFestiveTimer();
       } else if (isGift) {
@@ -8917,19 +8918,44 @@
         if (refNotice) refNotice.classList.add('hidden');
       }
 
-      // Wallet Discount
+      // Wallet Discount (Minimum Order ₹299)
       let walletDiscount = 0;
       const walletBal = getWalletBalance();
       const currentNet = Math.max(0, subtotal - couponDiscount - referralDiscount);
       const wRow = document.getElementById('walletDiscountRow');
       const wDis = document.getElementById('cartWalletDiscount');
+      const wNotice = document.getElementById('cartWalletNotice');
+      const wCheckbox = document.getElementById('useWalletCheckbox');
 
-      if (isWalletApplied && walletBal > 0 && currentNet > 50) {
-        walletDiscount = Math.min(walletBal, currentNet - 50);
-        appliedWalletDiscount = walletDiscount;
-        if (wRow) wRow.style.display = 'flex';
-        if (wDis) wDis.textContent = `-₹${walletDiscount}`;
+      if (walletBal > 0) {
+        if (subtotal < 299) {
+          if (wNotice) {
+            const diff = 299 - subtotal;
+            wNotice.textContent = `💡 Add ₹${diff} more to redeem your ₹${walletBal} Gold Wallet Cash (Min. order ₹299)`;
+            wNotice.classList.remove('hidden');
+          }
+          if (wCheckbox) {
+            wCheckbox.checked = false;
+            wCheckbox.disabled = true;
+          }
+          appliedWalletDiscount = 0;
+          if (wRow) wRow.style.display = 'none';
+        } else {
+          if (wNotice) wNotice.classList.add('hidden');
+          if (wCheckbox) wCheckbox.disabled = false;
+          if (isWalletApplied && currentNet > 50) {
+            walletDiscount = Math.min(walletBal, currentNet - 50);
+            appliedWalletDiscount = walletDiscount;
+            if (wRow) wRow.style.display = 'flex';
+            if (wDis) wDis.textContent = `-₹${walletDiscount}`;
+          } else {
+            appliedWalletDiscount = 0;
+            if (wRow) wRow.style.display = 'none';
+          }
+        }
       } else {
+        if (wNotice) wNotice.classList.add('hidden');
+        if (wCheckbox) wCheckbox.disabled = false;
         appliedWalletDiscount = 0;
         if (wRow) wRow.style.display = 'none';
       }
