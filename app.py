@@ -649,16 +649,16 @@ def sync_product_to_website_catalogue(
         elif any(has_word(x) for x in ["led", "bulb", "bulbs", "tubelight", "batten", "lighting", "electrical", "torch", "holder", "socket", "switch"]):
             category = "electrical"
         # 3. Disposables & Catering
-        elif any(has_phrase(x) for x in ["buffet plate", "buffet plates", "leaf plate", "leaf plates", "paper cup", "paper cups", "biodegradable plate", "meal box", "tiffin box", "silver foil"]) or (has_word("disposables") and not has_word("necklace")):
+        elif (any(has_phrase(x) for x in ["buffet plate", "buffet plates", "leaf plate", "leaf plates", "paper cup", "paper cups", "biodegradable plate", "meal box", "tiffin box", "silver foil", "aluminium foil", "paper plate", "paper plates", "disposable bowl", "disposable bowls", "bagasse bowl", "bagasse bowls"]) or any(has_word(x) for x in ["disposable", "disposables", "bagasse", "compostable", "biodegradable", "bowl", "bowls", "straws", "cutlery"])) and not any(has_word(x) for x in ["necklace", "haram", "choker", "haar", "kundan", "jadau", "bridal"]):
             category = "disposables"
         # 4. Sarees & Handloom
         elif any(has_phrase(x) for x in ["khadhi cotton", "khadi cotton", "pure saree", "silk saree"]) or any(has_word(x) for x in ["saree", "sarees", "sari"]):
             category = "saree"
         # 5. Pooja Decor & Trays
-        elif any(has_phrase(x) for x in ["swan tray", "diya stand", "lotus flower", "pooja plate", "brass bowl", "swan organizer"]) or any(has_word(x) for x in ["diya", "diyas", "deepam", "deepalu", "kondalu", "nomu", "nomulu", "kalash", "thali"]):
+        elif any(has_phrase(x) for x in ["swan tray", "diya stand", "lotus flower", "pooja plate", "brass bowl", "swan organizer", "crown design tray", "cow and calf", "cow & calf", "kamadhenu", "antique finish"]) or any(has_word(x) for x in ["diya", "diyas", "deepam", "deepalu", "kondalu", "nomu", "nomulu", "kalash", "thali", "tray", "trays", "idol", "statue", "murti", "urli", "balaji"]):
             category = "decor"
         # 6. Pooja Samagri & Essentials
-        elif any(has_word(x) for x in ["wick", "wicks", "batti", "camphor", "karpooram", "kapoor", "dhoop", "agarbatti", "incense", "sambrani", "kumkum", "pasupu", "gandham"]):
+        elif any(has_word(x) for x in ["wick", "wicks", "vattulu", "batti", "camphor", "karpooram", "kapoor", "dhoop", "agarbatti", "incense", "sambrani", "kumkum", "pasupu", "gandham", "turmeric"]):
             category = "samagri"
         # 7. Black Beads & Mangalsutras
         elif any(has_phrase(x) for x in ["black beads", "nallapusalu", "tulip mala", "tulips mala"]) or any(has_word(x) for x in ["mangalsutra", "nallapusalu"]):
