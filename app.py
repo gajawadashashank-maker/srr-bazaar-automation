@@ -675,6 +675,9 @@ def sync_product_to_website_catalogue(
         # 11. Groceries & Daily Staples (STRICT WHOLE WORD ONLY)
         elif any(has_word(x) for x in ["grocery", "groceries", "rice", "dal", "flour", "atta", "wheat", "ghee", "oil", "sunflower", "masala", "spices", "chilli", "mirchi", "turmeric", "salt", "sugar", "jaggery", "bellam", "rava", "suji", "sooji", "maida", "besan", "pulses", "lentils", "tamarind"]):
             category = "groceries"
+        # 12. Toys, Kids & Novelty Gifts
+        elif any(has_word(x) for x in ["toy", "toys", "cactus", "plush", "plushie", "doll", "dolls", "teddy", "kid", "kids", "game", "games", "puzzle", "slime", "fidget", "bubble"]) or any(has_phrase(x) for x in ["dancing cactus", "talking toy", "baby toy", "return gift", "board game"]):
+            category = "toys"
         else:
             category = "necklace"
 

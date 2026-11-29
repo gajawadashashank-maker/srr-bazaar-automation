@@ -1042,6 +1042,20 @@
             class="circle-label text-[10px] sm:text-[11px] md:text-xs font-semibold text-stone-700 group-hover:text-stone-900 transition text-center leading-tight">Cleaning</span>
         </button>
 
+        <!-- Toys & Gifts Category Button -->
+        <button onclick="filterCategory('toys', this)" data-category="toys"
+          class="category-circle-btn category-btn flex flex-col items-center gap-1 group cursor-pointer focus:outline-none w-full max-w-[76px] sm:max-w-[84px] md:max-w-[96px]">
+          <div
+            class="circle-box w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-2xl bg-stone-50 border border-stone-200 overflow-hidden shadow-2xs transition group-hover:scale-105 group-hover:border-purple-500">
+            <img src="images/categories/cat_toys.jpg" alt="Toys & Gifts"
+              onerror="this.onerror=null; this.src='images/categories/cat_toys.jpg';"
+              class="w-full h-full object-cover">
+          </div>
+          <span
+            class="circle-label text-[10px] sm:text-[11px] md:text-xs font-semibold text-stone-700 group-hover:text-stone-900 transition text-center leading-tight">Toys & Gifts</span>
+        </button>
+
+
       </div>
 
     </div>
@@ -3444,14 +3458,14 @@
     const DEFAULT_PRODUCTS = [
 {
     "id": 561269690,
-    "title": "Dancing Cactus toy",
-    "category": "necklace",
+    "title": "Dancing & Talking Cactus Musical Plush Toy with Voice Recording",
+    "category": "toys",
     "price": 388,
     "originalPrice": 582,
     "tag": "New Arrival",
     "image": "images/catalog/42fa5a93643f453490dce1936ac9e5bd.jpg",
     "video": "videos/reel_561269690.mp4",
-    "description": "talks what you talk\nsimply super companion to communicate and play with kids\nrs: 388 only",
+    "description": "Talks and repeats what you say! Musical dancing cactus companion to entertain, communicate, and play with kids. Rechargeable battery with LED lighting and songs.",
     "inStock": true,
     "rating": 5.0,
     "reviewsCount": 1
@@ -5305,6 +5319,7 @@
 
     function getCategoryFallbackImg(category) {
       const cat = String(category || '').toLowerCase();
+      if (cat === 'toys') return 'images/categories/cat_toys.jpg';
       if (cat === 'cleaning') return 'images/categories/cat_cleaning.jpg';
       if (cat === 'electrical') return 'images/categories/cat_electrical.jpg';
       if (cat === 'saree') return 'images/categories/cat_saree.jpg';
@@ -5466,6 +5481,7 @@
       'chokar': ['choker', 'necklace', 'kundan', 'bridal'],
       'necklace': ['choker', 'kundan', 'haram', 'bridal', 'chain', 'jewellery'],
       'saree': ['sarees', 'sari', 'khadi', 'cotton', 'handloom', 'weaves'],
+      'toys': ['toy', 'cactus', 'dancing', 'plush', 'kids', 'gift', 'talking'],
       'sarees': ['saree', 'sari', 'khadi', 'cotton'],
       'sari': ['saree', 'sarees', 'khadi', 'cotton'],
       'khadi': ['cotton', 'saree', 'handloom'],
@@ -6052,7 +6068,8 @@
             'samagri': { title: '🪔 Pooja Samagri, Camphor & Diya Wicks', sub: 'Pure cow ghee wicks, Bhimseni camphor, dhoop sticks, kumkum & pooja oils' },
             'decor': { title: '✨ Festive Decor & Pooja Essentials', sub: 'Handcrafted brass diya stands, lotus pooja plates, swan trays & festive sets' },
             'earrings': { title: '💎 Statement Earrings, Jhumkas & Bangles', sub: 'Bridal CZ solitaires, semi-jadau tops & festive earrings' },
-            'saree': { title: '🥻 Sarees & Handloom Heritage', sub: 'Pure Khadi cotton, traditional weave sarees with blouse pieces' }
+            'saree': { title: '🥻 Sarees & Handloom Heritage', sub: 'Pure Khadi cotton, traditional weave sarees with blouse pieces' },
+            'toys': { title: '🧸 Fun Interactive Toys & Novelty Gifts', sub: 'Talking & musical dancing toys, plush companions, kids entertainment & gifts' }
           };
           const meta = catMeta[activeCategory] || { title: activeCategory.toUpperCase(), sub: 'Curated products' };
           headingEl.textContent = meta.title;
